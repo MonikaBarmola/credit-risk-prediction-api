@@ -25,33 +25,37 @@ Two datasets, joined on a unique applicant ID (`PROSPECTID`), about 51,000 appli
 - **IDE:** VS Code
 
 ## Project Structure
+
+~~~
 credit-risk-prediction-api/
 │
 ├── app/
-│ └── main.py # FastAPI service (/predict, /health)
+│   └── main.py                    # FastAPI service (/predict, /health)
 │
 ├── frontend/
-│ └── streamlit_app.py # Streamlit web interface
+│   └── streamlit_app.py           # Streamlit web interface
 │
-├── model/ # Saved model and metadata (.pkl)
-│ ├── xgb_model.pkl
-│ ├── columns.pkl
-│ ├── raw_columns.pkl
-│ └── education_map.pkl
+├── model/                         # Saved model and metadata (.pkl)
+│   ├── xgb_model.pkl
+│   ├── columns.pkl
+│   ├── raw_columns.pkl
+│   └── education_map.pkl
 │
 ├── data/
-│ ├── case_study1.xlsx
-│ ├── case_study2.xlsx
-│ └── Test_Sample.xlsx
+│   ├── case_study1.xlsx
+│   ├── case_study2.xlsx
+│   └── Test_Sample.xlsx
 │
 ├── src/
-│ └── credit_risk_prediction.py # Training script (saves model to model/)
+│   └── credit_risk_prediction.py  # Training script (saves model to model/)
 │
-├── Dockerfile # Container build instructions
+├── Dockerfile                     # Container build instructions
 ├── .dockerignore
 ├── .gitignore
-├── requirements.txt # Dependencies for the API
+├── requirements.txt               # Dependencies for the API
 └── README.md
+~~~
+
 
 ## Methods
 1. **Data Cleaning & Merging** - Removed invalid placeholder values (`-99999`) and merged the two datasets on `PROSPECTID`. Columns with more than 10,000 missing values were dropped; for the rest, rows with missing values were dropped.
