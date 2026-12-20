@@ -1,0 +1,10 @@
+myvenv/
+venv/
+data/
+output/
+deployment/
+src/
+frontend/
+.git
+__pycache__/
+*.pyc
