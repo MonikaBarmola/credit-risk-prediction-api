@@ -8,17 +8,18 @@ This project builds an end-to-end credit risk classification system for a lendin
 
 ## Demo
 
-**FastAPI interactive docs.** `POST /predict` takes an Excel file and returns each applicant's risk category as JSON:
+### FastAPI interactive docs:
+ `POST /predict` takes an Excel file and returns each applicant's risk category as JSON:
 
 ![API demo](docs/images/api_demo.png)
 
 
-**Streamlit web interface. Upload applicant data:**
+### Streamlit web interface. Upload applicant data:
 
 ![Streamlit upload](docs/images/streamlit_upload.png)
 
 
-**Get P1–P4 risk predictions:**
+### Get P1–P4 risk predictions:
 
 ![Streamlit result](docs/images/streamlit_result.png)
 
