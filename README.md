@@ -6,6 +6,22 @@ A machine learning model that predicts a loan applicant's credit risk category (
 ## Overview
 This project builds an end-to-end credit risk classification system for a lending institution. Instead of a simple approve/reject decision, the model sorts each applicant into one of four risk tiers, from safest (P1) to riskiest (P4), based on their credit bureau history, existing loan accounts, delinquency behavior, and demographic details. The final model is trained, tuned, evaluated, and served through a REST API that runs in a Docker container. A Streamlit web page lets non-technical users upload an Excel file of applicants and see the predicted risk category for each one.
 
+## Demo
+
+**FastAPI interactive docs.** `POST /predict` takes an Excel file and returns each applicant's risk category as JSON:
+
+![API demo](docs/images/api_demo.png)
+
+**Streamlit web interface.** Upload applicant data:
+
+![Streamlit upload](docs/images/streamlit_upload.png)
+
+Get P1–P4 risk predictions:
+
+![Streamlit result](docs/images/streamlit_result.png)
+
+
+
 ## Problem Statement
 When a bank receives a loan application, it must decide whether to approve the loan and, if so, on what terms, all while minimizing the risk of default. Manual underwriting is slow, inconsistent, and doesn't scale. This project addresses that by building a predictive model that estimates an applicant's risk category **upfront**, before any loan is disbursed, so lending decisions can be made faster and more consistently.
 
@@ -89,6 +105,8 @@ credit-risk-prediction-api/
 - **Web interface:** Streamlit page that uploads the file, calls the API, and shows a chart and table of predictions
 - **Docker image:** `monikabarmola/credit-risk-api` on Docker Hub
 
+
+
 ## How to Run this Project?
 
 **1. Run the API with Docker (recommended)**
@@ -110,14 +128,14 @@ uvicorn app.main:app --reload
 ```
 
 **3. Try it**
-Open http://localhost:8000/docs, choose `POST /predict`, upload `data/Test_Sample.xlsx` and click Execute.
+Open `http://localhost:8000/docs`, choose `POST /predict`, upload `data/Test_Sample.xlsx` and click Execute.
 
 **4. (Optional) Streamlit web interface**
 ```bash
 pip install streamlit requests pandas openpyxl
 streamlit run frontend/streamlit_app.py
 ```
-Start the API first, then open http://localhost:8501.
+Start the API first, then open `http://localhost:8501`.
 
 **5. (Optional) Retrain the model**
 ```bash
